@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AoE4 プレイ攻略ガイド｜テンプル騎士団 3v3 カスタム戦</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Hiragino Sans','Yu Gothic','Meiryo',sans-serif;background:#0a0c10;color:#d4c89a;display:flex;min-height:100vh;line-height:1.6}
+#sidebar{width:260px;min-height:100vh;background:linear-gradient(180deg,#0d0f14 0%,#13161e 100%);border-right:1px solid #2a2e3a;position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100;box-shadow:4px 0 24px rgba(0,0,0,.6)}
+#sidebar .logo-area{padding:24px 20px 18px;border-bottom:1px solid #2a2e3a;background:linear-gradient(135deg,#1a1000,#0d0f14)}
+#sidebar .game-badge{display:inline-block;background:linear-gradient(90deg,#c8960c,#f0c040);color:#000;font-size:9px;font-weight:800;letter-spacing:.12em;padding:2px 8px;border-radius:3px;margin-bottom:8px;text-transform:uppercase}
+#sidebar h1{font-size:16px;font-weight:700;color:#f0c040;line-height:1.35}
+#sidebar .sub{font-size:11px;color:#8a7a50;margin-top:4px}
+#sidebar nav{padding:14px 0;flex:1;overflow-y:auto}
+#sidebar nav .pl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#5a5030;padding:12px 20px 4px;font-weight:700}
+#sidebar nav a{display:flex;align-items:center;gap:10px;padding:9px 20px;color:#8a7a50;text-decoration:none;font-size:12.5px;transition:.2s;border-left:3px solid transparent}
+#sidebar nav a:hover,#sidebar nav a.active{background:rgba(240,192,64,.06);color:#f0c040;border-left-color:#c8960c}
+#sidebar nav a .pn{background:rgba(240,192,64,.12);border-radius:4px;font-size:9px;padding:1px 5px;color:#c8960c;font-weight:700;flex-shrink:0}
+#sidebar nav a.active .pn{background:#c8960c;color:#000}
+#sidebar .sf{padding:14px 20px;border-top:1px solid #2a2e3a;font-size:10px;color:#3a3420;line-height:1.6}
+#main{margin-left:260px;flex:1;display:flex;flex-direction:column}
+#topbar{background:rgba(10,12,16,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2a2e3a;padding:12px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+#topbar .bc{font-size:12px;color:#5a5030;display:flex;align-items:center;gap:6px}
+#topbar .bc .sep{color:#2a2e3a}
+#topbar .bc .cur{color:#c8960c;font-weight:600}
+#topbar .tags{display:flex;gap:8px}
+#topbar .tag{font-size:10px;padding:2px 9px;border-radius:3px;font-weight:700;letter-spacing:.05em}
+#topbar .tag.gold{background:rgba(200,150,12,.15);color:#c8960c;border:1px solid rgba(200,150,12,.3)}
+#topbar .tag.red{background:rgba(180,40,40,.15);color:#e06060;border:1px solid rgba(180,40,40,.3)}
+#content{padding:40px 44px 100px;max-width:1060px;width:100%}
+.hero{background:linear-gradient(135deg,#0d0a00 0%,#1a1200 40%,#0a0c10 100%);border:1px solid #3a2e10;border-radius:12px;padding:38px 40px;margin-bottom:40px;position:relative;overflow:hidden}
+.hero::before{content:'⚔';position:absolute;right:-10px;top:-20px;font-size:180px;opacity:.04;line-height:1}
+.hero .ey{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a7a50;margin-bottom:10px;font-weight:700}
+.hero h2{font-size:28px;font-weight:700;color:#f0c040;line-height:1.3;margin-bottom:12px}
+.hero .desc{font-size:14px;color:#a09060;line-height:1.75;max-width:560px;margin-bottom:24px}
+.hero .sr{display:flex;gap:32px;flex-wrap:wrap}
+.hero .st{display:flex;flex-direction:column;gap:2px}
+.hero .st .n{font-size:24px;font-weight:700;color:#f0c040}
+.hero .st .l{font-size:10px;color:#6a5a30;letter-spacing:.05em}
+.mc{background:#0d0f14;border:1px solid #2a2e3a;border-radius:10px;padding:22px 26px;margin-bottom:36px}
+.mc h3{font-size:13px;font-weight:700;color:#c8960c;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.mc h3::before{content:'';width:3px;height:14px;background:#c8960c;border-radius:2px;display:inline-block}
+.tg{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.tb{background:#13161e;border-radius:8px;padding:14px 16px}
+.tb .tl{font-size:9px;letter-spacing:.12em;color:#5a5030;margin-bottom:10px;font-weight:700}
+.pr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #1e2028}
+.pr:last-child{border-bottom:none}
+.pr .ci{font-size:16px}
+.pr .pn2{font-size:12px;color:#d4c89a;font-weight:600}
+.pr .cn{font-size:11px;color:#6a5a30;margin-left:auto}
+.pr.ai .pn2{color:#5a5a6a}
+.vb{font-size:22px;font-weight:900;color:#c8960c;text-align:center;text-shadow:0 0 20px rgba(200,150,12,.4)}
+.mm{display:flex;gap:24px;margin-top:14px;flex-wrap:wrap}
+.mi{display:flex;align-items:center;gap:6px;font-size:12px;color:#6a5a30}
+.mi strong{color:#a09060}
+.section{margin-bottom:60px}
+.ph{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid #2a2e3a}
+.pb{background:linear-gradient(135deg,#c8960c,#a07008);color:#000;font-size:10px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:4px;flex-shrink:0;text-transform:uppercase}
+.pi h2{font-size:20px;font-weight:700;color:#f0c040;line-height:1.3}
+.pi .ps{font-size:12px;color:#6a5a30;margin-top:2px}
+.ptb{margin-left:auto;font-size:11px;color:#8a7a50;background:#13161e;border:1px solid #2a2e3a;padding:4px 12px;border-radius:20px;flex-shrink:0;display:flex;align-items:center;gap:4px}
+.fc{background:#0d0f14;border:1px solid #2a2e3a;border-radius:10px;margin-bottom:22px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.fc:hover{border-color:#3a2e10;box-shadow:0 4px 24px rgba(200,150,12,.08)}
+.fh{padding:14px 20px;background:#13161e;border-bottom:1px solid #1e2028;display:flex;align-items:center;gap:12px}
+.fn{background:linear-gradient(135deg,#c8960c,#a07008);color:#000;width:28px;height:28px;border-radius:6px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ft{font-size:14px;font-weight:700;color:#d4c89a}
+.fts{margin-left:auto;font-size:10px;color:#5a5030;background:#0d0f14;border:1px solid #2a2e3a;padding:2px 8px;border-radius:10px;flex-shrink:0;font-family:monospace}
+.fb{padding:18px 20px}
+.fd{font-size:13.5px;color:#8a7a60;line-height:1.75;margin-bottom:14px}
+.sw{position:relative;background:#060708;border-radius:8px;overflow:hidden;border:1px solid #2a2e3a;margin-bottom:12px}
+.sb{background:#13161e;padding:7px 12px;display:flex;align-items:center;gap:5px}
+.sb .d{width:8px;height:8px;border-radius:50%}
+.sb .d.r{background:#ff5f57} .sb .d.y{background:#febc2e} .sb .d.g{background:#28c840}
+.sb .sl{font-size:10px;color:#3a3420;margin-left:6px;font-family:monospace}
+.sw img{width:100%;display:block;cursor:zoom-in;transition:transform .25s}
+.sw img:hover{transform:scale(1.01)}
+.sc{background:rgba(200,150,12,.04);border-top:1px solid #1e2028;padding:7px 12px;font-size:11px;color:#5a5030;display:flex;align-items:center;gap:5px}
+.sc::before{content:'📷';font-size:11px}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.cl{border-radius:8px;padding:12px 16px;font-size:13px;line-height:1.7;margin:12px 0;display:flex;align-items:flex-start;gap:10px}
+.cl .ic{font-size:15px;flex-shrink:0;margin-top:1px}
+.cl.tip{background:rgba(200,150,12,.08);border-left:3px solid #c8960c;color:#b09040}
+.cl.warn{background:rgba(200,60,60,.08);border-left:3px solid #e06060;color:#c08060}
+.cl.info{background:rgba(60,120,200,.08);border-left:3px solid #4a90e2;color:#6090c0}
+.cl.good{background:rgba(40,180,80,.08);border-left:3px solid #28c840;color:#40a050}
+.rt{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0}
+.rt th{background:#13161e;color:#c8960c;padding:8px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em}
+.rt th:first-child{border-radius:6px 0 0 0} .rt th:last-child{border-radius:0 6px 0 0}
+.rt td{padding:8px 12px;border-bottom:1px solid #1e2028;color:#8a7a60}
+.rt tr:last-child td{border-bottom:none}
+.rt tr:nth-child(even) td{background:#0d0f14}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.cc{background:#13161e;border:1px solid #2a2e3a;border-radius:8px;padding:14px;text-align:center;transition:.2s}
+.cc:hover{border-color:#c8960c;background:rgba(200,150,12,.05)}
+.cc .fl{font-size:28px;margin-bottom:8px}
+.cc h4{font-size:12px;font-weight:700;color:#d4c89a;margin-bottom:6px}
+.cc p{font-size:11px;color:#5a5030;line-height:1.5}
+.cc.sel{border-color:#c8960c;background:rgba(200,150,12,.08)}
+.cc.sel h4{color:#f0c040}
+.cbg{display:inline-block;margin-top:6px;background:#c8960c;color:#000;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px}
+.ps2{background:linear-gradient(135deg,#0d0a00,#13161e);border:1px solid #3a2e10;border-radius:10px;padding:20px 24px;margin-top:24px}
+.ps2 h4{font-size:13px;font-weight:700;color:#c8960c;margin-bottom:12px}
+.spl{list-style:none}
+.spl li{padding:5px 0;font-size:13px;color:#8a7a60;display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid rgba(42,46,58,.5)}
+.spl li:last-child{border-bottom:none}
+.spl li::before{content:'▸';color:#c8960c;flex-shrink:0;font-size:11px;margin-top:3px}
+.tl2{position:relative;padding-left:28px;margin:14px 0}
+.tl2::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#c8960c,#2a2e3a);border-radius:1px}
+.ti{position:relative;margin-bottom:12px}
+.ti::before{content:'';position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:#c8960c;border:2px solid #0a0c10;box-shadow:0 0 6px rgba(200,150,12,.4)}
+.ti .tm{font-size:10px;color:#5a5030;font-family:monospace}
+.ti .ev{font-size:13px;color:#a09060;margin-top:1px}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:94vh;border-radius:6px;box-shadow:0 20px 80px rgba(0,0,0,.8);object-fit:contain}
+#lb .x{position:absolute;top:16px;right:24px;color:#8a7a50;font-size:28px;cursor:pointer;opacity:.7;transition:.2s;line-height:1}
+#lb .x:hover{opacity:1;color:#f0c040}
+.vbn{background:linear-gradient(135deg,#1a1000,#2a1800);border:1px solid #c8960c;border-radius:12px;padding:28px 32px;margin-bottom:32px;display:flex;align-items:center;gap:20px}
+.vbn .tr{font-size:52px;flex-shrink:0}
+.vbn h3{font-size:22px;font-weight:700;color:#f0c040;margin-bottom:6px}
+.vbn p{font-size:13px;color:#8a7a50;line-height:1.65}
+.doc-footer{border-top:1px solid #2a2e3a;padding:20px 44px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#3a3420}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="logo-area">
+    <div class="game-badge">Age of Empires IV</div>
+    <h1>テンプル騎士団<br>攻略ガイド</h1>
+    <div class="sub">3v3 カスタム戦・44分の記録</div>
+  </div>
+  <nav>
+    <div class="pl">試合情報</div>
+    <a href="#overview">⚔️ 試合概要・編成</a>
+    <div class="pl">フェーズ別攻略</div>
+    <a href="#phase1"><span class="pn">I</span>暗黒〜封建時代序盤</a>
+    <a href="#phase2"><span class="pn">II</span>コマンドリー選択</a>
+    <a href="#phase3"><span class="pn">III</span>初期戦闘・城主進行</a>
+    <a href="#phase4"><span class="pn">IV</span>城主時代：拡張・防衛</a>
+    <a href="#phase5"><span class="pn">V</span>皇帝時代：最終決戦</a>
+    <div class="pl">まとめ</div>
+    <a href="#summary">📊 試合タイムライン</a>
+    <a href="#tips">💡 立ち回りポイント</a>
+  </nav>
+  <div class="sf">プレイ日：2026-03-22<br>動画時間：44分03秒<br>マップ：峰台</div>
+</nav>
+
+<div id="main">
+<div id="topbar">
+  <div class="bc">
+    <span>AoE4</span><span class="sep">›</span><span>カスタム戦</span><span class="sep">›</span><span class="cur">テンプル騎士団 3v3 攻略ガイド</span>
+  </div>
+  <div class="tags">
+    <span class="tag gold">カスタム戦</span>
+    <span class="tag gold">3v3</span>
+    <span class="tag red">vs AI（悪い）</span>
+  </div>
+</div>
+
+<div id="content">
+
+<!-- Hero -->
+<div class="hero" id="overview">
+  <div class="ey">Age of Empires IV ｜ プレイ攻略ガイド</div>
+  <h2>テンプル騎士団で挑む<br>3v3 カスタム戦 完全攻略</h2>
+  <p class="desc">実際のプレイ映像を解析して作成した攻略記録。テンプル騎士団（Knights Templar）を使った暗黒〜皇帝時代まで44分間の試合展開をフェーズごとに解説します。</p>
+  <div class="sr">
+    <div class="st"><span class="n">44</span><span class="l">分の試合</span></div>
+    <div class="st"><span class="n">30</span><span class="l">スクリーンショット</span></div>
+    <div class="st"><span class="n">3v3</span><span class="l">プレイヤー構成</span></div>
+    <div class="st"><span class="n">4</span><span class="l">時代移行</span></div>
+  </div>
+</div>
+
+<!-- Match Card -->
+<div class="mc">
+  <h3>試合編成</h3>
+  <div class="tg">
+    <div class="tb">
+      <div class="tl">🔵 TEAM 1（味方）</div>
+      <div class="pr"><span class="ci">✝️</span><span class="pn2">ikki22000</span><span class="cn">テンプル騎士団</span></div>
+      <div class="pr"><span class="ci">🌙</span><span class="pn2">hoge.piyo</span><span class="cn">オスマン帝国</span></div>
+      <div class="pr"><span class="ci">🌸</span><span class="pn2">mikan_to_niboshi</span><span class="cn">日本</span></div>
+    </div>
+    <div class="vb">VS</div>
+    <div class="tb">
+      <div class="tl">🔴 TEAM 2（AI）</div>
+      <div class="pr ai"><span class="ci">⚔️</span><span class="pn2">A.I. 悪い兄談</span><span class="cn">アイユーブ朝</span></div>
+      <div class="pr ai"><span class="ci">🦅</span><span class="pn2">A.I. 悪い兄談</span><span class="cn">神聖ローマ帝国</span></div>
+      <div class="pr ai"><span class="ci">👑</span><span class="pn2">A.I. 悪い兄談</span><span class="cn">マケドニア王国</span></div>
+    </div>
+  </div>
+  <div class="mm">
+    <div class="mi">🗺️ マップ：<strong>峰台</strong></div>
+    <div class="mi">🏆 勝利条件：<strong>敵の歴史的建造物をすべて破壊</strong></div>
+    <div class="mi">⏱️ 試合時間：<strong>44分03秒</strong></div>
+    <div class="mi">🤖 AI難易度：<strong>悪い（Hard）</strong></div>
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="section" id="phase1">
+  <div class="ph">
+    <div class="pb">Phase I</div>
+    <div class="pi"><h2>暗黒時代〜封建時代序盤</h2><div class="ps">初動・村人育成・資源採集の基本</div></div>
+    <div class="ptb">🕐 0:00 〜 2:06</div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">01</div><div class="ft">ロビー：チーム割り当て中</div><div class="fts">00:00</div></div>
+    <div class="fb">
+      <p class="fd">カスタムゲームのロビー画面。チーム割り当て処理中。勝利条件「敵の歴史的建造物をすべて破壊」、マップ「峰台」が確認できる。</p>
+      <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">00:00 — lobby</span></div><img src="./images/frame_01_0.00s.png" alt="ロビー" onclick="lb(this.src)"><div class="sc">カスタムゲームロビー。チーム割り当て中</div></div>
+    </div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">02</div><div class="ft">プレイヤー確認：3v3編成確定</div><div class="fts">00:19</div></div>
+    <div class="fb">
+      <p class="fd">6プレイヤーの編成確定。Team1（ikki22000・hoge.piyo・mikan_to_niboshi）vs Team2（AI×3）。文明アイコンと旗が表示される。</p>
+      <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">00:19 — player setup</span></div><img src="./images/frame_02_19.60s.png" alt="編成確定" onclick="lb(this.src)"><div class="sc">3v3の編成確認。左が味方、右がAI</div></div>
+      <div class="cl info"><span class="ic">ℹ️</span><div><strong>文明特性：</strong>テンプル騎士団は時代ごとのコマンドリー（拠点）選択で戦略を特化できる固有システムを持つ。コスト・速度・ボーナスが変化する。</div></div>
+    </div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">03-07</div><div class="ft">暗黒時代：ゲーム開始〜封建進化</div><div class="fts">00:39 〜 02:07</div></div>
+    <div class="fb">
+      <p class="fd">ゲーム開始直後からTC（タウンセンター）で村人を即訓練。食料・木材採集を並行し、人口を10→11体まで増やして封建時代への進化を開始する。</p>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">00:39 — game start</span></div><img src="./images/frame_03_39.12s.png" alt="ゲーム開始" onclick="lb(this.src)"><div class="sc">開始直後。TCのみ存在</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">00:47 — tc selected</span></div><img src="./images/frame_04_47.29s.png" alt="TC選択" onclick="lb(this.src)"><div class="sc">TC選択・村人訓練を即開始</div></div>
+      </div>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">00:59 — gathering</span></div><img src="./images/frame_05_59.84s.png" alt="採集" onclick="lb(this.src)"><div class="sc">村人が食料・木材を採集中</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">01:12 — feudal push</span></div><img src="./images/frame_06_72.07s.png" alt="封建序盤" onclick="lb(this.src)"><div class="sc">封建時代序盤。採集拠点を整備しながら兵舎建設準備</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">02:07 — feudal progressing</span></div><img src="./images/frame_07_127.60s.png" alt="封建進化" onclick="lb(this.src)"><div class="sc">人口11。封建時代進化中</div></div>
+      </div>
+      <table class="rt">
+        <thead><tr><th>時刻</th><th>人口</th><th>🌾食料</th><th>🪵木材</th><th>状況</th></tr></thead>
+        <tbody>
+          <tr><td>00:39</td><td>7/10</td><td>50</td><td>50</td><td>ゲーム開始</td></tr>
+          <tr><td>01:12</td><td>8/10</td><td>80</td><td>100</td><td>村人増加・採集安定</td></tr>
+          <tr><td>02:07</td><td>11/20</td><td>51</td><td>120</td><td>封建進化開始</td></tr>
+        </tbody>
+      </table>
+      <div class="cl tip"><span class="ic">💡</span><div><strong>序盤の鉄則：</strong>TC待機時間をゼロにして村人を訓練し続ける。食料不足前に狩場・農場を確保。封建進化の食料400を2分以内に確保するのが理想。</div></div>
+    </div>
+  </div>
+
+  <div class="ps2">
+    <h4>📌 Phase I まとめ</h4>
+    <ul class="spl">
+      <li>2分07秒で封建進化開始。人口11体・標準ペース</li>
+      <li>食料・木材を並行採集。経済基盤を安定させてから進化へ</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="section" id="phase2">
+  <div class="ph">
+    <div class="pb">Phase II</div>
+    <div class="pi"><h2>封建時代：コマンドリー選択</h2><div class="ps">テンプル騎士団の核心システム</div></div>
+    <div class="ptb">🕐 2:07 〜 3:45</div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">08-10</div><div class="ft">封建到達・コマンドリー選択（第1回）</div><div class="fts">03:03 〜 03:45</div></div>
+    <div class="fb">
+      <p class="fd">封建時代に到達し、テンプル騎士団固有の「コマンドリー選択」画面が表示される。3択から戦略特化を決定する。</p>
+      <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">03:45 — commandery selection</span></div><img src="./images/frame_10_225.70s.png" alt="コマンドリー選択" onclick="lb(this.src)"><div class="sc">封建時代のコマンドリー選択。3択から選ぶ</div></div>
+      <div class="cg">
+        <div class="cc"><div class="fl">🏥</div><h4>ホスピタル騎士団</h4><p>回復ユニット体力+20%、騎射+15%</p></div>
+        <div class="cc sel"><div class="fl">⚜️</div><h4>フランス王国</h4><p>騎士生産速度+15%、コスト-10%</p><div class="cbg">✓ 選択</div></div>
+        <div class="cc"><div class="fl">🏰</div><h4>アンティオキア公国</h4><p>訓練ユニットダメージ+15%</p></div>
+      </div>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">03:03 — feudal reached</span></div><img src="./images/frame_08_183.15s.png" alt="封建到達" onclick="lb(this.src)"><div class="sc">封建時代到達。人口14・食料247</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">03:24 — scouting</span></div><img src="./images/frame_09_204.40s.png" alt="偵察" onclick="lb(this.src)"><div class="sc">偵察で地形把握。石204確保</div></div>
+      </div>
+      <div class="cl warn"><span class="ic">⚠️</span><div><strong>コマンドリーは変更不可：</strong>次の時代まで戦略が固定される。3v3ではチームメイトの文明との相乗効果も考慮すると効果的。</div></div>
+    </div>
+  </div>
+
+  <div class="ps2">
+    <h4>📌 Phase II まとめ</h4>
+    <ul class="spl">
+      <li>封建時代到達：3分03秒（早め）</li>
+      <li>コマンドリー選択：フランス王国（騎士コスト削減・速度向上路線）</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="section" id="phase3">
+  <div class="ph">
+    <div class="pb">Phase III</div>
+    <div class="pi"><h2>封建〜城主時代：初期戦闘</h2><div class="ps">最初のラッシュ対応と時代進行</div></div>
+    <div class="ptb">🕐 3:45 〜 6:47</div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">11-15</div><div class="ft">最初のラッシュ対応〜城主時代到達</div><div class="fts">04:01 〜 06:47</div></div>
+    <div class="fb">
+      <p class="fd">4分台で早くも敵のラッシュが開始。「軍勢が攻撃を受けている！」の通知が発生。防衛に成功し、その後城主時代へ進行。6分47秒で城主時代（Age III）到達。</p>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">04:01 — under attack!</span></div><img src="./images/frame_11_241.80s.png" alt="攻撃" onclick="lb(this.src)"><div class="sc">「軍勢が攻撃を受けている！」敵ラッシュ開始</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">04:17 — tc under fire</span></div><img src="./images/frame_12_257.80s.png" alt="TC攻撃" onclick="lb(this.src)"><div class="sc">TC付近で交戦。HP残量に注意</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">04:50 — resource push</span></div><img src="./images/frame_13_290.40s.png" alt="資源拡張" onclick="lb(this.src)"><div class="sc">城主進化前の最終資源確保。農場・採掘体制を急ぐ</div></div>
+      </div>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">05:22 — age III incoming</span></div><img src="./images/frame_14_322.95s.png" alt="城主進行" onclick="lb(this.src)"><div class="sc">「新たな時代が始まる」城主時代進行アニメーション</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">06:47 — castle age!</span></div><img src="./images/frame_15_407.00s.png" alt="城主到達" onclick="lb(this.src)"><div class="sc">城主時代到達。人口22・食料106</div></div>
+      </div>
+      <div class="tl2">
+        <div class="ti"><div class="tm">04:01</div><div class="ev">「軍勢が攻撃を受けている！」— 敵初回ラッシュ</div></div>
+        <div class="ti"><div class="tm">04:17</div><div class="ev">TC周辺で交戦。人口17/30</div></div>
+        <div class="ti"><div class="tm">04:50</div><div class="ev">ラッシュ撃退成功</div></div>
+        <div class="ti"><div class="tm">05:22</div><div class="ev">城主時代（Age III）進行開始</div></div>
+        <div class="ti"><div class="tm">06:47</div><div class="ev">城主時代到達</div></div>
+      </div>
+      <div class="cl warn"><span class="ic">🛡️</span><div><strong>早期ラッシュ対応：</strong>4分台の攻撃はAIの定番。TC周囲に民兵・槍兵を常駐させ、TCに引き込んで矢による支援攻撃を活用する。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 4 -->
+<div class="section" id="phase4">
+  <div class="ph">
+    <div class="pb">Phase IV</div>
+    <div class="pi"><h2>城主時代：拡張・防衛戦</h2><div class="ps">経済拡大と戦力増強の中盤戦</div></div>
+    <div class="ptb">🕐 6:47 〜 30:09</div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">16-21</div><div class="ft">城主時代：経済拡大・軍備増強</div><div class="fts">08:10 〜 11:50</div></div>
+    <div class="fb">
+      <p class="fd">城主時代では経済と軍備の両立が鍵。人口上限を40→50→60と拡大しながら食料・木材・石を確保。騎士・槍兵を生産しながら壁建設も並行して進める。</p>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">08:10 — castle opening</span></div><img src="./images/frame_16_490.96s.png" alt="城主開幕" onclick="lb(this.src)"><div class="sc">城主時代開幕直後の状況。人口・資源の配分を再整理</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">08:15 — production</span></div><img src="./images/frame_17_495.71s.png" alt="生産拠点" onclick="lb(this.src)"><div class="sc">TCが城主建物に。人口30/40・食料87</div></div>
+      </div>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">09:35 — knight march</span></div><img src="./images/frame_18_575.40s.png" alt="槍兵行軍" onclick="lb(this.src)"><div class="sc">槍兵が行軍中。食料817に急成長</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">10:55 — expansion</span></div><img src="./images/frame_19_655.08s.png" alt="領土拡大" onclick="lb(this.src)"><div class="sc">城主中盤。前線拠点を構築し領土拡大を開始</div></div>
+      </div>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">11:23 — wall start</span></div><img src="./images/frame_20_683.00s.png" alt="壁建設" onclick="lb(this.src)"><div class="sc">壁建設開始。食料1221</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">11:50 — stable mid game</span></div><img src="./images/frame_21_710.99s.png" alt="城主中盤" onclick="lb(this.src)"><div class="sc">城主中盤安定。人口49・食料1503</div></div>
+      </div>
+      <table class="rt">
+        <thead><tr><th>時刻</th><th>人口</th><th>🌾食料</th><th>🪵木材</th><th>⛏石</th><th>状況</th></tr></thead>
+        <tbody>
+          <tr><td>08:10</td><td>30/40</td><td>85</td><td>179</td><td>114</td><td>城主到達・生産安定</td></tr>
+          <tr><td>09:35</td><td>37/50</td><td>817</td><td>91</td><td>452</td><td>槍兵行軍・急成長</td></tr>
+          <tr><td>11:23</td><td>46/60</td><td>1221</td><td>92</td><td>152</td><td>壁建設開始</td></tr>
+          <tr><td>11:50</td><td>49/60</td><td>1503</td><td>157</td><td>152</td><td>経済拡大完了</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">22</div><div class="ft">チームメイト援護戦</div><div class="fts">15:30</div></div>
+    <div class="fb">
+      <p class="fd">「hoge.piyoに攻撃を送る」「建物が攻撃を受けている！」の通知が連続発生。チームメイトへの援護で連携を発揮する場面。</p>
+      <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">15:30 — team defense</span></div><img src="./images/frame_22_930.70s.png" alt="援護戦" onclick="lb(this.src)"><div class="sc">チームメイト拠点への攻撃。即座に援軍を送る</div></div>
+      <div class="cl good"><span class="ic">🤝</span><div><strong>3v3の連携：</strong>チームメイトへの攻撃は即援軍。防衛成功後は敵の攻撃方向を把握し次に備える。</div></div>
+    </div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">26</div><div class="ft">第2コマンドリー選択（皇帝時代）</div><div class="fts">30:09</div></div>
+    <div class="fb">
+      <p class="fd">皇帝時代（Age IV）への進行でコマンドリー第2回選択。ポーランド王国・チュートン騎士団・ベネチア共和国の3択。</p>
+      <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">30:09 — imperial commandery</span></div><img src="./images/frame_26_1809.48s.png" alt="第2コマンドリー" onclick="lb(this.src)"><div class="sc">皇帝時代コマンドリー選択。重歩兵強化のチュートンを選択</div></div>
+      <div class="cg">
+        <div class="cc"><div class="fl">🇵🇱</div><h4>ポーランド王国</h4><p>全戦闘体力+10%・騎士チャージ+10%</p></div>
+        <div class="cc sel"><div class="fl">✝️</div><h4>チュートン騎士団</h4><p>重歩兵の近接装甲+10%</p><div class="cbg">✓ 選択</div></div>
+        <div class="cc"><div class="fl">🦁</div><h4>ベネチア共和国</h4><p>不死鳥ユニット基本購入75%オフ</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 5 -->
+<div class="section" id="phase5">
+  <div class="ph">
+    <div class="pb">Phase V</div>
+    <div class="pi"><h2>皇帝時代：最終決戦</h2><div class="ps">大軍団による総攻撃で決着へ</div></div>
+    <div class="ptb">🕐 19:10 〜 43:59</div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">23-25</div><div class="ft">皇帝時代到達・大規模拠点完成</div><div class="fts">19:10 〜 26:29</div></div>
+    <div class="fb">
+      <p class="fd">皇帝時代（Age IV）到達。人口65/70・食料924と経済は盤石。多数の建物が完成し、攻撃戦力が大幅増強される。</p>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">19:10 — imperial age</span></div><img src="./images/frame_23_1150.40s.png" alt="皇帝時代" onclick="lb(this.src)"><div class="sc">皇帝時代到達。人口65・拠点が成熟</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">22:11 — mass combat</span></div><img src="./images/frame_24_1370.10s.png" alt="大規模戦闘" onclick="lb(this.src)"><div class="sc">大規模戦闘。人口85・石1684</div></div>
+      </div>
+      <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">26:29 — castle siege</span></div><img src="./images/frame_25_1589.80s.png" alt="城攻め" onclick="lb(this.src)"><div class="sc">3つの城が攻撃を受ける激戦</div></div>
+    </div>
+  </div>
+
+  <div class="fc">
+    <div class="fh"><div class="fn">27-30</div><div class="ft">最終決戦：AI拠点の殲滅</div><div class="fts">33:37 〜 43:59</div></div>
+    <div class="fb">
+      <p class="fd">大軍団を率いて敵AI拠点への総攻撃を開始。「対抗防衛完了！」の通知が上がりながら、敵の歴史的建造物を順次破壊して勝利へ。</p>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">33:37 — final advance</span></div><img src="./images/frame_27_2017.00s.png" alt="総攻撃" onclick="lb(this.src)"><div class="sc">大軍が前進。木材1287</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">37:04 — decisive battle</span></div><img src="./images/frame_28_2224.50s.png" alt="決戦" onclick="lb(this.src)"><div class="sc">「対抗防衛完了！」大規模衝突</div></div>
+      </div>
+      <div class="tc">
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">39:53 — final clash</span></div><img src="./images/frame_29_2432.00s.png" alt="最終衝突" onclick="lb(this.src)"><div class="sc">最終決戦。大軍同士が激突</div></div>
+        <div class="sw"><div class="sb"><div class="d r"></div><div class="d y"></div><div class="d g"></div><span class="sl">43:59 — victory!</span></div><img src="./images/frame_30_2639.53s.png" alt="勝利" onclick="lb(this.src)"><div class="sc">AIの建物を次々破壊。勝利まで秒読み</div></div>
+      </div>
+      <div class="cl good"><span class="ic">🏆</span><div><strong>勝利の鍵：</strong>食料2904・石4578の豊富な資源を活かした大軍団が決め手。チュートン騎士団コマンドリーで重歩兵の耐久力が大幅向上し、ランドマーク破壊が容易に。</div></div>
+    </div>
+  </div>
+
+  <div class="vbn">
+    <div class="tr">🏆</div>
+    <div><h3>Team 1 勝利！（44分03秒）</h3><p>テンプル騎士団・オスマン帝国・日本の連合軍がAI（悪い）3文明に勝利。皇帝時代の大軍団による総攻撃でランドマークを全破壊。</p></div>
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="section" id="summary">
+  <div class="ph">
+    <div class="pb" style="background:linear-gradient(135deg,#6a5030,#4a3820)">まとめ</div>
+    <div class="pi"><h2>試合タイムライン</h2><div class="ps">44分間の全体を俯瞰する</div></div>
+  </div>
+  <div class="mc">
+    <h3>試合タイムライン</h3>
+    <div class="tl2">
+      <div class="ti"><div class="tm">00:00</div><div class="ev">ゲーム開始 — 暗黒時代（Age I）</div></div>
+      <div class="ti"><div class="tm">02:07</div><div class="ev">封建時代（Age II）進化開始</div></div>
+      <div class="ti"><div class="tm">03:03</div><div class="ev">封建時代到達 — コマンドリー選択①（フランス王国）</div></div>
+      <div class="ti"><div class="tm">04:01</div><div class="ev">最初の敵ラッシュ — 防衛成功</div></div>
+      <div class="ti"><div class="tm">06:47</div><div class="ev">城主時代（Age III）到達</div></div>
+      <div class="ti"><div class="tm">11:23</div><div class="ev">壁建設開始 — 食料1221達成</div></div>
+      <div class="ti"><div class="tm">15:30</div><div class="ev">チームメイト援護戦</div></div>
+      <div class="ti"><div class="tm">19:10</div><div class="ev">皇帝時代（Age IV）到達</div></div>
+      <div class="ti"><div class="tm">30:09</div><div class="ev">コマンドリー選択②（チュートン騎士団）</div></div>
+      <div class="ti"><div class="tm">37:04</div><div class="ev">最終攻勢 — 「対抗防衛完了！」</div></div>
+      <div class="ti"><div class="tm">43:59</div><div class="ev">🏆 勝利 — 全ランドマーク破壊</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tips -->
+<div class="section" id="tips">
+  <div class="ph">
+    <div class="pb" style="background:linear-gradient(135deg,#285a30,#1a3a20)">攻略</div>
+    <div class="pi"><h2>テンプル騎士団 立ち回りポイント</h2><div class="ps">このプレイから学ぶ重要な戦略</div></div>
+  </div>
+  <div class="fc">
+    <div class="fh"><div class="fn">💡</div><div class="ft">コマンドリー選択の戦略</div></div>
+    <div class="fb">
+      <div class="cl tip"><span class="ic">⚜️</span><div><strong>封建時代→フランス王国：</strong>騎士生産コスト削減・速度向上。中盤の騎士ラッシュを安定させるなら最優先。</div></div>
+      <div class="cl tip"><span class="ic">✝️</span><div><strong>皇帝時代→チュートン騎士団：</strong>重歩兵装甲+10%。終盤総攻撃時の歩兵耐久力が大幅向上しランドマーク破壊が容易になる。</div></div>
+    </div>
+  </div>
+  <div class="fc">
+    <div class="fh"><div class="fn">🏰</div><div class="ft">3v3での役割分担</div></div>
+    <div class="fb">
+      <div class="cl info"><span class="ic">🔵</span><div><strong>テンプル騎士団：</strong>騎士による正面突破とランドマーク攻略担当。</div></div>
+      <div class="cl info"><span class="ic">🌙</span><div><strong>オスマン帝国：</strong>砲兵・ジャニサリーを活用した射撃戦・城壁破壊。</div></div>
+      <div class="cl info"><span class="ic">🌸</span><div><strong>日本：</strong>侍による高DPS近接戦と防衛。寺社ラインで相手を足止め。</div></div>
+    </div>
+  </div>
+  <div class="fc">
+    <div class="fh"><div class="fn">📈</div><div class="ft">資源管理の要点</div></div>
+    <div class="fb">
+      <div class="cl good"><span class="ic">🌾</span><div><strong>食料は常に800以上：</strong>農場を途切れさせず、時代進化と軍備増強を両立させる。</div></div>
+      <div class="cl good"><span class="ic">⛏️</span><div><strong>石は城壁・城建設の生命線：</strong>序盤から石採集者2〜3体。200以上を常にストック。壁建設は4〜5分台から開始が防衛の鉄則。</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+<div class="doc-footer">
+  <span>⚔️ Age of Empires IV 攻略ガイド｜テンプル騎士団 3v3 カスタム戦</span>
+  <span>プレイ日：2026-03-22｜生成日：2026-03-28</span>
+</div>
+</div><!-- /main -->
+
+<div id="lb" onclick="closeLb()">
+  <span class="x" onclick="closeLb()">✕</span>
+  <img id="lb-img" src="" alt="">
+</div>
+<script>
+function lb(src){document.getElementById('lb-img').src=src;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+const secs=document.querySelectorAll('[id]');
+const links=document.querySelectorAll('#sidebar nav a');
+function updateNav(){let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id;});links.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+cur)l.classList.add('active');});}
+window.addEventListener('scroll',updateNav);updateNav();
+</script>
+</body>
+</html>
